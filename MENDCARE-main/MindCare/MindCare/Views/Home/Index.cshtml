@@ -1,0 +1,252 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject UserManager<Usuario> UserManager
+@{
+    var isAuthenticated = User.Identity?.IsAuthenticated == true;
+    var displayName = isAuthenticated ? (await UserManager.GetUserAsync(User))?.Nome : null;
+    ViewData["Title"] = "Seu espaço de cuidado";
+}
+
+<div class="app-shell" data-authenticated="@isAuthenticated.ToString().ToLowerInvariant()">
+    @Html.AntiForgeryToken()
+    <aside class="sidebar">
+        <a class="brand" asp-controller="Home" asp-action="Index" aria-label="MindCare, início">
+            <span class="brand-mark" aria-hidden="true">♡</span>
+            <span class="brand-name">MindCare</span>
+            <span class="brand-tagline">cuide de si, um dia de cada vez</span>
+        </a>
+        <nav class="side-nav" aria-label="Navegação principal">
+            <button class="nav-item is-active" data-screen="dashboard"><span>⌂</span> Painel inicial</button>
+            <button class="nav-item" data-screen="checkin"><span>☻</span> Check-in de humor</button>
+            <button class="nav-item" data-screen="journal"><span>▤</span> Diário pessoal</button>
+            <button class="nav-item" data-screen="evolution"><span>⌁</span> Minha evolução</button>
+            <button class="nav-item" data-screen="relax"><span>❋</span> Relaxamento</button>
+            <button class="nav-item" data-screen="learn"><span>▧</span> Conteúdos educativos</button>
+            <button class="nav-item" data-screen="goals"><span>⚑</span> Metas e conquistas</button>
+            <button class="nav-item" data-screen="profile"><span>◉</span> Meu perfil</button>
+        </nav>
+        <div class="sidebar-bottom">
+            <span class="leaf-decoration" aria-hidden="true">❧</span>
+            <p>Seu bem-estar importa.<br />Respeite o seu tempo.</p>
+            <partial name="_LoginPartial" />
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div class="mobile-brand"><span class="brand-mark">♡</span> MindCare</div>
+            <div class="topbar-greeting">
+                <span class="eyebrow">SEU ESPAÇO DE CUIDADO</span>
+                <h1 id="page-title">Painel inicial</h1>
+            </div>
+            <div class="topbar-account">
+                <span class="today-date" id="today-date"></span>
+                <button class="install-app-button" id="install-app" type="button" hidden>Instalar app</button>
+                <partial name="_LoginPartial" />
+            </div>
+        </header>
+
+        @if (!isAuthenticated)
+        {
+            <div class="login-notice">
+                <span>🔒</span>
+                <p>Entre ou crie sua conta para salvar seus registros com privacidade.</p>
+                <a asp-area="Identity" asp-page="/Account/Login">Entrar</a>
+                <a asp-area="Identity" asp-page="/Account/Register">Criar conta</a>
+            </div>
+        }
+
+        <section class="screen is-visible" id="screen-dashboard" data-title="Painel inicial">
+            <div class="welcome-row">
+                <div>
+                    <p class="eyebrow">UM MOMENTO PARA VOCÊ</p>
+                    <h2>Olá, @(string.IsNullOrWhiteSpace(displayName) ? "que bom ter você aqui" : displayName) <span class="heart">♡</span></h2>
+                    <p class="muted">Pequenos passos também são progresso.</p>
+                </div>
+                <div class="welcome-flower" aria-hidden="true">❀</div>
+            </div>
+
+            <div class="dashboard-grid">
+                <article class="card mood-card">
+                    <div class="card-heading">
+                        <div><span class="eyebrow">COMO VOCÊ ESTÁ?</span><h3>Seu check-in de hoje</h3></div>
+                        <span class="card-icon">☀</span>
+                    </div>
+                    <p class="muted">Escolha o que mais combina com o seu momento.</p>
+                    <div class="mood-options" role="group" aria-label="Selecione seu humor">
+                        <button class="mood-option" type="button" data-mood="Muito bem" aria-pressed="false"><span>😊</span><small>Muito bem</small></button>
+                        <button class="mood-option" type="button" data-mood="Bem" aria-pressed="false"><span>🙂</span><small>Bem</small></button>
+                        <button class="mood-option" type="button" data-mood="Normal" aria-pressed="false"><span>😐</span><small>Normal</small></button>
+                        <button class="mood-option" type="button" data-mood="Um pouco desanimado" aria-pressed="false"><span>🙁</span><small>Um pouco<br />desanimado</small></button>
+                        <button class="mood-option" type="button" data-mood="Não estou em um bom dia" aria-pressed="false"><span>😞</span><small>Não estou<br />bem hoje</small></button>
+                    </div>
+                    <form id="quick-mood-form" class="quick-note">
+                        <input type="hidden" name="mood" />
+                        <label for="quick-mood-note">Quer compartilhar mais sobre o seu dia?</label>
+                        <textarea id="quick-mood-note" name="note" rows="2" maxlength="500" placeholder="Escreva aqui..."></textarea>
+                        <button class="button button-primary" type="submit" @(isAuthenticated ? null : "disabled")>Salvar registro <span>→</span></button>
+                    </form>
+                </article>
+
+                <article class="card chart-card">
+                    <div class="card-heading">
+                        <div><span class="eyebrow">COMO VOCÊ TEM SE SENTIDO</span><h3>Seu humor na semana</h3></div>
+                        <button class="period-button" type="button" data-screen-link="evolution">7 dias ↗</button>
+                    </div>
+                    <div id="mood-chart" class="mood-chart" aria-label="Gráfico do humor na semana">
+                        <p class="empty-state">Seus registros aparecerão aqui.</p>
+                    </div>
+                    <div class="chart-days"><span>7 dias atrás</span><span>Hoje</span></div>
+                </article>
+
+                <article class="card progress-card">
+                    <div class="card-heading">
+                        <div><span class="eyebrow">NO SEU RITMO</span><h3>Metas em andamento</h3></div>
+                        <span class="card-icon">✿</span>
+                    </div>
+                    <div class="progress-number"><strong id="goal-progress">0 de 0</strong><span>concluídas</span></div>
+                    <div class="progress-track"><span id="goal-progress-bar"></span></div>
+                    <ul id="dashboard-goals" class="compact-list"><li class="empty-state">Adicione uma meta para começar.</li></ul>
+                    <button class="text-link" type="button" data-screen-link="goals">Ver minhas metas →</button>
+                </article>
+
+                <article class="card average-card">
+                    <div class="card-heading">
+                        <div><span class="eyebrow">SEU BEM-ESTAR</span><h3>Humor médio</h3></div>
+                        <span class="card-icon">☘</span>
+                    </div>
+                    <div class="average-value"><strong id="average-mood">—</strong><span>/ 5</span></div>
+                    <p class="muted" id="mood-summary">Faça seu primeiro check-in e acompanhe sua jornada.</p>
+                    <button class="button button-soft" type="button" data-screen-link="checkin">Registrar como estou</button>
+                </article>
+
+                <article class="card shortcuts-card">
+                    <div class="card-heading">
+                        <div><span class="eyebrow">UM TEMPO PARA RESPIRAR</span><h3>Cuide de você hoje</h3></div>
+                        <span class="card-icon">☼</span>
+                    </div>
+                    <div class="shortcut-grid">
+                        <button type="button" class="shortcut" data-screen-link="journal"><span>✎</span><strong>Escrever no diário</strong><small>Coloque em palavras</small></button>
+                        <button type="button" class="shortcut" data-screen-link="relax"><span>〰</span><strong>Fazer uma pausa</strong><small>Respire com calma</small></button>
+                        <button type="button" class="shortcut" data-screen-link="learn"><span>❀</span><strong>Aprender algo</strong><small>Conteúdos para você</small></button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="screen" id="screen-checkin" data-title="Check-in de humor">
+            <div class="page-intro"><p class="eyebrow">OUÇA O QUE VOCÊ SENTE</p><h2>Como você está se sentindo hoje?</h2><p class="muted">Não existe resposta certa. Este é um espaço seguro para você.</p></div>
+            <article class="card full-card">
+                <div class="mood-options mood-options-large" role="group" aria-label="Selecione seu humor">
+                    <button class="mood-option" type="button" data-mood="Muito bem" aria-pressed="false"><span>😊</span><small>Muito bem</small></button>
+                    <button class="mood-option" type="button" data-mood="Bem" aria-pressed="false"><span>🙂</span><small>Bem</small></button>
+                    <button class="mood-option" type="button" data-mood="Normal" aria-pressed="false"><span>😐</span><small>Normal</small></button>
+                    <button class="mood-option" type="button" data-mood="Um pouco desanimado" aria-pressed="false"><span>🙁</span><small>Um pouco desanimado</small></button>
+                    <button class="mood-option" type="button" data-mood="Não estou em um bom dia" aria-pressed="false"><span>😞</span><small>Não estou em um bom dia</small></button>
+                </div>
+                <form id="mood-form" class="stack-form">
+                    <input type="hidden" name="mood" />
+                    <label for="mood-note">Quer compartilhar mais sobre o seu dia?</label>
+                    <textarea id="mood-note" name="note" rows="4" maxlength="500" placeholder="Escreva aqui, se quiser..."></textarea>
+                    <button class="button button-primary" type="submit" @(isAuthenticated ? null : "disabled")>Salvar meu registro</button>
+                </form>
+            </article>
+        </section>
+
+        <section class="screen" id="screen-journal" data-title="Diário pessoal">
+            <div class="page-intro"><p class="eyebrow">UM ESPAÇO SÓ SEU</p><h2>Diário pessoal</h2><p class="muted">Registre seus pensamentos, sentimentos e o que aconteceu hoje.</p></div>
+            <article class="card full-card">
+                <form id="journal-form" class="stack-form">
+                    <label for="journal-entry">O que está passando pela sua cabeça?</label>
+                    <textarea id="journal-entry" name="entry" rows="8" maxlength="5000" placeholder="Escreva livremente. Este espaço é seu..." required></textarea>
+                    <div class="form-footer"><span class="muted">Seja gentil consigo ao escrever.</span><button class="button button-primary" type="submit" @(isAuthenticated ? null : "disabled")>Salvar no diário</button></div>
+                </form>
+            </article>
+            <div class="section-heading"><h3>Suas anotações recentes</h3></div>
+            <div id="journal-list" class="entry-list"><p class="empty-state">Suas anotações aparecerão aqui.</p></div>
+        </section>
+
+        <section class="screen" id="screen-evolution" data-title="Minha evolução">
+            <div class="page-intro"><p class="eyebrow">CADA DIA CONTA</p><h2>Minha evolução</h2><p class="muted">Observe seus sentimentos com carinho, sem cobranças.</p></div>
+            <div class="dashboard-grid evolution-grid">
+                <article class="card average-card">
+                    <span class="eyebrow">HUMOR MÉDIO</span>
+                    <div class="average-value"><strong id="evolution-average">—</strong><span>/ 5</span></div>
+                    <p class="muted">Com base nos seus registros dos últimos 7 dias.</p>
+                </article>
+                <article class="card chart-card evolution-chart-card">
+                    <div class="card-heading"><div><span class="eyebrow">SEUS REGISTROS</span><h3>Histórico de humor</h3></div><span class="period-button">Últimos 7 dias</span></div>
+                    <div id="evolution-chart" class="mood-chart"><p class="empty-state">Seus registros aparecerão aqui.</p></div>
+                    <div class="chart-days"><span>Mais antigo</span><span>Mais recente</span></div>
+                </article>
+            </div>
+            <article class="card full-card"><div class="card-heading"><div><span class="eyebrow">SUA JORNADA</span><h3>Check-ins recentes</h3></div></div><div id="mood-history" class="entry-list"><p class="empty-state">Seus registros aparecerão aqui.</p></div></article>
+        </section>
+
+        <section class="screen" id="screen-relax" data-title="Relaxamento">
+            <div class="page-intro"><p class="eyebrow">FAÇA UMA PAUSA</p><h2>Relaxamento</h2><p class="muted">Escolha uma prática leve para este momento. Você pode parar quando quiser.</p></div>
+            <div class="practice-grid">
+                <article class="card practice-card"><span class="practice-icon">〰</span><h3>Respiração tranquila</h3><p>Inspire pelo nariz contando até quatro. Solte o ar devagar. Repita algumas vezes, no seu ritmo.</p><span class="practice-time">3 minutos · respiração</span></article>
+                <article class="card practice-card"><span class="practice-icon">◉</span><h3>Pausa consciente</h3><p>Perceba seus pés no chão. Note três coisas que vê e dois sons ao seu redor. Volte ao presente com gentileza.</p><span class="practice-time">2 minutos · atenção plena</span></article>
+                <article class="card practice-card"><span class="practice-icon">❀</span><h3>Alongamento leve</h3><p>Solte os ombros e alongue o corpo suavemente, sem forçar. Respeite os limites do seu corpo.</p><span class="practice-time">5 minutos · movimento</span></article>
+                <article class="card practice-card"><span class="practice-icon">♫</span><h3>Um momento de calma</h3><p>Encontre um som ou uma música que traga tranquilidade. Sente-se confortavelmente e aproveite a pausa.</p><span class="practice-time">No seu tempo · som</span></article>
+            </div>
+        </section>
+
+        <section class="screen" id="screen-learn" data-title="Conteúdos educativos">
+            <span id="conteudos-list"></span>
+            <div class="page-intro"><p class="eyebrow">INFORMAÇÃO COM ACOLHIMENTO</p><h2>Conteúdos educativos</h2><p class="muted">Ideias simples para apoiar o seu bem-estar no dia a dia.</p></div>
+            <div class="practice-grid learning-grid">
+                <article class="card learning-card"><span class="learning-art art-leaf">✿</span><span class="eyebrow">AUTOCUIDADO</span><h3>Pequenos cuidados no dia a dia</h3><p>Autocuidado também pode ser descansar, pedir ajuda ou fazer uma pausa. Escolha um gesto possível para hoje.</p><a class="text-link" asp-controller="Conteudos" asp-action="Detalhes" asp-route-slug="autocuidado">Leia mais <span>→</span></a></article>
+                <article class="card learning-card"><span class="learning-art art-moon">☾</span><span class="eyebrow">QUALIDADE DO SONO</span><h3>Preparando-se para descansar</h3><p>Uma rotina calma e horários regulares podem ajudar seu corpo a reconhecer a hora de desacelerar.</p><a class="text-link" asp-controller="Conteudos" asp-action="Detalhes" asp-route-slug="sono">Leia mais <span>→</span></a></article>
+                <article class="card learning-card"><span class="learning-art art-heart">♡</span><span class="eyebrow">SAÚDE MENTAL</span><h3>Entenda seus sentimentos</h3><p>Dar nome ao que você sente pode ser um primeiro passo para compreender suas necessidades.</p><a class="text-link" asp-controller="Conteudos" asp-action="Detalhes" asp-route-slug="sentimentos">Leia mais <span>→</span></a></article>
+                <article class="card learning-card"><span class="learning-art art-stones">◌</span><span class="eyebrow">EQUILÍBRIO</span><h3>Um passo de cada vez</h3><p>Você não precisa resolver tudo agora. Experimente dividir uma tarefa em passos pequenos e alcançáveis.</p><a class="text-link" asp-controller="Conteudos" asp-action="Detalhes" asp-route-slug="equilibrio">Leia mais <span>→</span></a></article>
+            </div>
+            <p class="disclaimer">Este conteúdo é informativo e não substitui orientação de um profissional de saúde.</p>
+        </section>
+
+        <section class="screen" id="screen-goals" data-title="Metas e conquistas">
+            <div class="page-intro"><p class="eyebrow">PASSOS PEQUENOS, CONQUISTAS REAIS</p><h2>Metas e conquistas</h2><p class="muted">Defina objetivos gentis e possíveis para você.</p></div>
+            <article class="card full-card">
+                <div class="card-heading"><div><span class="eyebrow">SEU PRÓXIMO PASSO</span><h3>Uma nova meta</h3></div><span class="card-icon">✿</span></div>
+                <form id="goal-form" class="goal-form">
+                    <div class="field-grow"><label for="goal-description">O que você gostaria de fazer?</label><input id="goal-description" name="description" maxlength="160" placeholder="Ex.: fazer um check-in de humor" required /></div>
+                    <div><label for="goal-date">Data (opcional)</label><input id="goal-date" name="dueDate" type="date" /></div>
+                    <button class="button button-primary" type="submit" @(isAuthenticated ? null : "disabled")>Adicionar meta</button>
+                </form>
+            </article>
+            <div class="section-heading"><h3>Suas metas</h3><span class="progress-pill" id="goals-summary">0 conquistas</span></div>
+            <div id="goal-list" class="goal-list"><p class="empty-state">Suas metas aparecerão aqui.</p></div>
+            <article class="card encouragement"><span>🌱</span><p>Cada passo conta. Celebre o que você conseguiu fazer, mesmo que pareça pequeno.</p></article>
+        </section>
+
+        <section class="screen" id="screen-profile" data-title="Meu perfil">
+            <div class="page-intro"><p class="eyebrow">SEU ESPAÇO, DO SEU JEITO</p><h2>Meu perfil</h2><p class="muted">Gerencie sua conta e suas preferências.</p></div>
+            <article class="card profile-card">
+                <div class="profile-avatar">♡</div>
+                <div><span class="eyebrow">CONTA MINDCARE</span><h3>@(displayName ?? User.Identity?.Name ?? "Visitante")</h3><p class="muted">Seus registros são privados e associados à sua conta.</p></div>
+                @if (isAuthenticated)
+                {
+                    <a class="button button-soft" asp-area="Identity" asp-page="/Account/Manage/Index">Gerenciar minha conta</a>
+                }
+                else
+                {
+                    <a class="button button-primary" asp-area="Identity" asp-page="/Account/Register">Criar minha conta</a>
+                }
+            </article>
+            <div class="profile-note"><span>🔐</span><p>Suas anotações e check-ins são pessoais. Evite compartilhar informações que identifiquem você ou outras pessoas.</p></div>
+        </section>
+
+        <div class="toast-message" id="toast-message" role="status" aria-live="polite"></div>
+    </main>
+
+    <nav class="mobile-nav" aria-label="Navegação mobile">
+        <button class="nav-item is-active" data-screen="dashboard"><span>⌂</span><small>Início</small></button>
+        <button class="nav-item" data-screen="checkin"><span>☻</span><small>Humor</small></button>
+        <button class="nav-item" data-screen="journal"><span>▤</span><small>Diário</small></button>
+        <button class="nav-item" data-screen="evolution"><span>⌁</span><small>Evolução</small></button>
+        <button class="nav-item" data-screen="relax"><span>❋</span><small>Pausa</small></button>
+        <button class="nav-item" data-screen="learn"><span>▧</span><small>Conteúdos</small></button>
+        <button class="nav-item" data-screen="goals"><span>⚑</span><small>Metas</small></button>
+        <button class="nav-item" data-screen="profile"><span>◉</span><small>Perfil</small></button>
+    </nav>
+</div>

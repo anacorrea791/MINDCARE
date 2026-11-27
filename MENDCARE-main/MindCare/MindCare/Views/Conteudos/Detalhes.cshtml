@@ -1,0 +1,46 @@
+﻿@model ConteudoEducativoViewModel
+@{
+    ViewData["Title"] = Model.Titulo;
+}
+
+<main class="article-page">
+    <header class="article-topbar">
+        <a class="article-brand" asp-controller="Home" asp-action="Index">♡ MindCare</a>
+        <a class="article-back-link" href="/?screen=learn#conteudos-list">← Voltar aos conteúdos</a>
+    </header>
+
+    <article class="article-content">
+        <a class="article-back-mobile" href="/?screen=learn#conteudos-list">← Conteúdos educativos</a>
+        <div class="article-hero">
+            <span class="learning-art article-art @($"article-art-{Model.Slug}")" aria-hidden="true">@Model.Icone</span>
+            <span class="eyebrow">@Model.Categoria</span>
+            <h1>@Model.Titulo</h1>
+            <p class="article-intro">@Model.Introducao</p>
+        </div>
+
+        @foreach (var secao in Model.Secoes)
+        {
+            <section class="article-section">
+                <h2>@secao.Titulo</h2>
+                <p>@secao.Texto</p>
+                @if (secao.Sugestoes.Count > 0)
+                {
+                    <ul>
+                        @foreach (var sugestao in secao.Sugestoes)
+                        {
+                            <li>@sugestao</li>
+                        }
+                    </ul>
+                }
+            </section>
+        }
+
+        <aside class="reflection-card">
+            <span class="eyebrow">UM MOMENTO DE REFLEXÃO</span>
+            <p>@Model.PerguntaReflexao</p>
+            <a class="button button-soft" href="/?screen=learn#conteudos-list">Voltar aos conteúdos</a>
+        </aside>
+
+        <p class="disclaimer">Este conteúdo é informativo e não substitui orientação de um profissional de saúde. Se precisar, procure apoio de um profissional de saúde ou de alguém de sua confiança.</p>
+    </article>
+</main>

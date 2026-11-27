@@ -1,0 +1,16 @@
+﻿@if (User.Identity?.IsAuthenticated == true)
+{
+    <div class="account-links">
+        <a asp-area="Identity" asp-page="/Account/Manage/Index">@User.Identity.Name</a>
+        <form asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+            <button type="submit" class="text-button">Sair</button>
+        </form>
+    </div>
+}
+else
+{
+    <div class="account-links">
+        <a asp-area="Identity" asp-page="/Account/Login">Entrar</a>
+        <a class="account-signup" asp-area="Identity" asp-page="/Account/Register">Criar conta</a>
+    </div>
+}

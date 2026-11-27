@@ -1,0 +1,54 @@
+﻿@page
+@model MindCare.Areas.Identity.Pages.Account.RegisterModel
+@{
+    ViewData["Title"] = "Criar conta";
+}
+
+<main class="auth-page">
+    <section class="auth-art">
+        <a class="auth-brand" asp-controller="Home" asp-action="Index"><span>♡</span> MindCare</a>
+        <div class="auth-illustration" aria-hidden="true">❀</div>
+        <h1>Seu cuidado começa<br />com um passo.</h1>
+        <p>Crie seu espaço pessoal e siga no seu próprio ritmo.</p>
+        <a class="auth-back-link" asp-controller="Home" asp-action="Index">Voltar ao início</a>
+    </section>
+    <section class="auth-content">
+        <div class="auth-form-wrap">
+            <p class="eyebrow">UM ESPAÇO SÓ SEU</p>
+            <h2>Crie sua conta</h2>
+            <p class="muted">Seus registros ficarão associados à sua conta.</p>
+
+            <form method="post" class="auth-form">
+                <input type="hidden" asp-for="ReturnUrl" />
+                <div asp-validation-summary="ModelOnly" class="validation-message" role="alert"></div>
+                <div>
+                    <label asp-for="Input.Name">Como podemos chamar você?</label>
+                    <input asp-for="Input.Name" autocomplete="name" placeholder="Seu nome" />
+                    <span asp-validation-for="Input.Name" class="validation-message"></span>
+                </div>
+                <div>
+                    <label asp-for="Input.Email">E-mail</label>
+                    <input asp-for="Input.Email" autocomplete="email" placeholder="voce@exemplo.com" />
+                    <span asp-validation-for="Input.Email" class="validation-message"></span>
+                </div>
+                <div>
+                    <label asp-for="Input.Password">Senha</label>
+                    <input asp-for="Input.Password" autocomplete="new-password" placeholder="Pelo menos 8 caracteres" />
+                    <span asp-validation-for="Input.Password" class="validation-message"></span>
+                </div>
+                <div>
+                    <label asp-for="Input.ConfirmPassword">Confirmar senha</label>
+                    <input asp-for="Input.ConfirmPassword" autocomplete="new-password" placeholder="Digite a senha novamente" />
+                    <span asp-validation-for="Input.ConfirmPassword" class="validation-message"></span>
+                </div>
+                <button class="button button-primary auth-submit" type="submit">Criar minha conta</button>
+            </form>
+
+            <p class="auth-switch">Já tem uma conta? <a asp-page="./Login" asp-route-returnUrl="@Model.ReturnUrl">Entrar</a></p>
+        </div>
+    </section>
+</main>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
