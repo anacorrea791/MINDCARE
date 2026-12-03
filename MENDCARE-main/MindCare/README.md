@@ -30,7 +30,7 @@ A aplicação pode ser publicada pelo runtime de contêiner da Vercel (beta). O 
 Configure estas variáveis no projeto Vercel, em Production e Preview:
 
 - `Database__Provider`: `Postgres`
-- `ConnectionStrings__DefaultConnection`: string de conexão do PostgreSQL gerenciado, configurada como segredo na Vercel. Use SSL e não a inclua no repositório.
+- `DATABASE_URL`: URL PostgreSQL fornecida pela integração Neon e mantida como variável secreta pela Vercel. O app converte a URL para o formato Npgsql e exige SSL.
 
 O contêiner cria as tabelas do PostgreSQL na inicialização inicial. O SQLite local continua usando as migrações existentes. Como o esquema PostgreSQL inicial é criado com `EnsureCreated`, futuras alterações no modelo exigem uma estratégia de migração PostgreSQL antes de serem publicadas.
 
