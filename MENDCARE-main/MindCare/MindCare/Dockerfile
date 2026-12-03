@@ -1,9 +1,7 @@
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
-COPY MindCare.csproj .
-RUN dotnet restore MindCare.csproj
 COPY . .
-RUN dotnet publish MindCare.csproj --configuration Release --output /app/publish --no-restore
+RUN dotnet publish MindCare.csproj --configuration Release --output /app/publish --force
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0
 WORKDIR /app
