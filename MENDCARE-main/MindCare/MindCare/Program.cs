@@ -8,7 +8,16 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
     ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
-var databaseProvider = builder.Configuration["Database:Provider"] ?? "Sqlite";
+var databaseProvider = builder.Configuration["Database:Provider"];
+if (string.IsNullOrWhiteSpace(databaseProvider))
+{
+    if (!builder.Environment.IsDevelopment())
+    {
+        throw new InvalidOperationException("Set Database:Provider to Postgres outside Development.");
+    }
+
+    databaseProvider = "Sqlite";
+}
 if (databaseProvider.Equals("Postgres", StringComparison.OrdinalIgnoreCase))
 {
     builder.Services.AddDbContext<ApplicationDbContext>(options =>
