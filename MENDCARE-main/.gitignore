@@ -13,3 +13,5 @@
 **/serviceDependencies.local.json
 **/serviceDependencies.local.json.user
 **/mindcare.db
+**/mindcare.db-shm
+**/mindcare.db-wal

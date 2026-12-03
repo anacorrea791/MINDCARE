@@ -55,6 +55,7 @@ a:hover { color: var(--ink); }
 }
 
 .brand-mark { color: var(--sage-dark); font-size: 32px; line-height: 1; }
+.brand-mark img { display: block; width: 42px; height: 42px; }
 .brand-name { margin-top: 6px; font-family: Georgia, serif; font-size: 25px; letter-spacing: -.8px; }
 .brand-tagline { margin-top: 3px; color: #78836f; font-size: 10px; letter-spacing: .3px; }
 
@@ -135,7 +136,13 @@ a:hover { color: var(--ink); }
 .muted { color: var(--muted); }
 .welcome-row .muted, .page-intro .muted { margin: 0; font-size: 13px; }
 .heart { color: #a7b295; }
-.welcome-flower { color: #98a58a; font-size: 50px; opacity: .65; }
+.welcome-illustration { width: 112px; height: 88px; object-fit: contain; }
+
+.wellbeing-banner { display: flex; min-height: 250px; align-items: center; overflow: hidden; margin: 0 0 18px; border: 1px solid #e3e8dc; border-radius: 16px; padding: 25px 30px; background: linear-gradient(90deg, rgba(240,243,235,.22), rgba(240,243,235,.08)), url("../images/wellbeing-practices.jpg") center 46% / cover; }
+.wellbeing-banner-copy { max-width: 610px; border: 1px solid rgba(255,255,255,.55); border-radius: 13px; padding: 17px 20px; background: rgba(248,249,243,.84); box-shadow: 0 6px 24px rgba(48,58,49,.08); backdrop-filter: blur(3px); }
+.wellbeing-banner h3 { margin: 6px 0 7px; color: #41543f; font-family: Georgia, serif; font-size: clamp(19px, 2vw, 25px); font-weight: 500; line-height: 1.3; }
+.wellbeing-banner p { max-width: 58ch; margin: 0 0 13px; color: #6f786b; font-size: 12px; line-height: 1.7; }
+.wellbeing-banner .button { min-height: 34px; padding: 7px 12px; font-size: 11px; }
 
 .dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(260px, .95fr); gap: 17px; }
 .card { min-width: 0; border: 1px solid rgba(227, 224, 214, .9); border-radius: 15px; padding: 20px; background: var(--paper); box-shadow: var(--shadow); }
@@ -149,8 +156,41 @@ a:hover { color: var(--ink); }
 .mood-option { display: flex; min-width: 0; flex-direction: column; align-items: center; gap: 5px; border: 1px solid transparent; border-radius: 10px; padding: 9px 3px 7px; background: transparent; cursor: pointer; transition: background .15s, border-color .15s, transform .15s; }
 .mood-option:hover { transform: translateY(-2px); background: #f7f7f0; }
 .mood-option.is-selected { border-color: #bdc9b3; background: #f0f4eb; }
+.mood-option[data-mood-tone="very-good"].is-selected { border-color: #dfa17a; background: #fff2e9; }
+.mood-option[data-mood-tone="good"].is-selected { border-color: #d3b86e; background: #fbf6e5; }
+.mood-option[data-mood-tone="neutral"].is-selected { border-color: #aab77e; background: #f2f5e8; }
+.mood-option[data-mood-tone="low"].is-selected { border-color: #8fb9b5; background: #edf6f4; }
+.mood-option[data-mood-tone="very-low"].is-selected { border-color: #91a6bf; background: #eff3f8; }
 .mood-option > span { font-size: 28px; line-height: 1.1; }
 .mood-option small { min-height: 26px; color: #687064; font-size: 10px; line-height: 1.25; text-align: center; }
+
+.mood-thermometer {
+  --mood-level: 0;
+  --mood-color: #a9b69f;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 32px minmax(0, 1.15fr);
+  align-items: center;
+  gap: 12px;
+  margin: 0 auto 18px;
+  border: 1px solid #eeece4;
+  border-radius: 13px;
+  padding: 13px 15px;
+  background: #fbfaf6;
+}
+.mood-thermometer[data-state="saved"] { border-color: color-mix(in srgb, var(--mood-color) 45%, white); }
+.mood-thermometer[data-state="preview"] { border-style: dashed; }
+.thermometer-scale { display: flex; height: 145px; flex-direction: column; justify-content: space-between; color: #899084; font-size: 10px; text-align: right; }
+.thermometer-visual { display: flex; height: 161px; flex-direction: column; align-items: center; justify-content: flex-end; }
+.thermometer-track { position: relative; width: 19px; height: 138px; border: 1px solid rgba(83, 105, 79, .2); border-radius: 99px; background: linear-gradient(to bottom, #e8a17e 0 20%, #e8c976 20% 40%, #adbe84 40% 60%, #8db9b2 60% 80%, #8199b7 80%); box-shadow: inset 0 0 0 3px rgba(255,255,255,.55); }
+.thermometer-indicator { position: absolute; top: calc((5 - var(--mood-level, 3)) * 20% + 10%); left: 50%; width: 17px; height: 17px; transform: translate(-50%, -50%); border: 3px solid var(--mood-color); border-radius: 50%; background: #fffefa; box-shadow: 0 1px 5px rgba(48,58,49,.24); transition: top .25s ease, opacity .2s ease; }
+.mood-thermometer[data-value="0"] .thermometer-indicator { opacity: 0; }
+.thermometer-bulb { width: 29px; height: 29px; margin-top: -1px; border: 1px solid rgba(83, 105, 79, .2); border-radius: 50%; background: var(--mood-color); box-shadow: inset 0 0 0 4px rgba(255,255,255,.55); transition: background .2s ease; }
+.mood-meter-reading { display: flex; min-width: 0; align-items: center; gap: 10px; }
+.mood-meter-face { display: grid; width: 36px; height: 36px; flex: 0 0 36px; place-items: center; border-radius: 50%; background: color-mix(in srgb, var(--mood-color) 20%, white); font-size: 19px; }
+.mood-meter-reading strong, .mood-meter-reading small { display: block; }
+.mood-meter-reading strong { color: #4a5447; font-size: 12px; font-weight: 600; }
+.mood-meter-reading small { margin-top: 3px; color: #858b7f; font-size: 10px; line-height: 1.4; }
+.mood-meter-reading small[data-mood-meter-date] { color: #788075; font-size: 9px; }
 
 .quick-note { display: grid; gap: 8px; margin-top: 14px; }
 .quick-note label, .stack-form label, .goal-form label { color: #596256; font-size: 12px; font-weight: 600; }
@@ -203,6 +243,8 @@ textarea::placeholder, input::placeholder { color: #a1a39a; }
 
 .page-intro { margin: 4px 0 21px; }
 .page-intro h2 { margin-top: 6px; }
+.mood-page-intro { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.mood-page-intro > img { width: min(25vw, 150px); height: 112px; object-fit: contain; }
 .full-card { margin-bottom: 19px; }
 .mood-options-large { max-width: 760px; margin: 5px auto 23px; }
 .mood-options-large .mood-option { padding: 14px 8px; }
@@ -226,12 +268,15 @@ textarea::placeholder, input::placeholder { color: #a1a39a; }
 
 .practice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; }
 .practice-card { min-height: 204px; padding: 23px; }
-.practice-icon { display: grid; width: 46px; height: 46px; place-items: center; border-radius: 14px; background: var(--sage-light); color: var(--sage-dark); font-size: 28px; }
+.practice-art { display: block; width: 100%; height: 116px; margin-bottom: 15px; border-radius: 12px; background: #edf1e8; object-fit: contain; }
 .practice-card h3, .learning-card h3 { margin: 16px 0 7px; font-family: Georgia, serif; font-size: 19px; font-weight: 500; }
+.practice-card h3 { margin-top: 0; }
 .practice-card p, .learning-card p { max-width: 54ch; color: #777e72; font-size: 12px; line-height: 1.7; }
 .practice-time { display: inline-block; margin-top: 3px; border-radius: 20px; padding: 6px 10px; background: #f1f3ed; color: #6e7c68; font-size: 10px; }
 .learning-card { display: flex; min-height: 288px; flex-direction: column; align-items: flex-start; }
-.learning-art { display: grid; width: 100%; height: 92px; place-items: center; margin-bottom: 17px; border-radius: 11px; font-family: Georgia, serif; font-size: 50px; }
+.learning-art { display: block; width: 100%; height: 112px; object-fit: contain; margin-bottom: 17px; border-radius: 11px; }
+.learning-art[src$=".jpg"] { object-fit: cover; }
+.learning-art.art-heart[src$="mental-health-brain.jpg"] { object-fit: contain; background: #f0e7ce; }
 .art-leaf { background: #e9eee2; color: #768969; }
 .art-moon { background: #e6e9ec; color: #5c6880; }
 .art-heart { background: #f4e4dd; color: #ba8170; }
@@ -239,6 +284,10 @@ textarea::placeholder, input::placeholder { color: #a1a39a; }
 .learning-card h3 { margin: 7px 0; font-size: 17px; }
 .learning-card p { flex: 1; margin: 3px 0 14px; }
 .disclaimer { margin-top: 20px; color: #898e83; font-size: 11px; }
+.support-banner { display: flex; min-height: 250px; align-items: center; margin-top: 20px; overflow: hidden; border: 1px solid #e8e5db; border-radius: 15px; padding: 25px 30px; background: linear-gradient(90deg, rgba(255,254,250,.2), rgba(255,254,250,.07)), url("../images/professional-support.jpg") center 43% / cover; box-shadow: var(--shadow); }
+.support-banner > div { max-width: 540px; border: 1px solid rgba(255,255,255,.62); border-radius: 13px; padding: 17px 20px; background: rgba(255,254,250,.84); box-shadow: 0 6px 24px rgba(48,58,49,.08); backdrop-filter: blur(3px); }
+.support-banner h3 { margin: 6px 0 7px; color: #41543f; font-family: Georgia, serif; font-size: 21px; font-weight: 500; }
+.support-banner p { max-width: 60ch; margin: 0; color: #6f786b; font-size: 12px; line-height: 1.7; }
 
 .article-page { min-height: 100vh; padding: 0 24px 60px; background: var(--cream); }
 .article-topbar { display: flex; max-width: 930px; min-height: 78px; align-items: center; justify-content: space-between; gap: 16px; margin: 0 auto; border-bottom: 1px solid var(--line); }
@@ -288,6 +337,19 @@ textarea::placeholder, input::placeholder { color: #a1a39a; }
 .profile-card .button { margin-left: auto; }
 .profile-note { display: flex; gap: 12px; margin-top: 18px; border-radius: 12px; padding: 15px; background: #f0f2ec; color: #66725f; }
 .profile-note p { margin: 0; font-size: 11px; line-height: 1.6; }
+.illustrated-page-intro { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.illustrated-page-intro > img { width: min(24vw, 150px); height: 112px; object-fit: contain; }
+.journal-page-intro > img { width: 112px; height: 112px; border: 4px solid #fffefa; border-radius: 50%; object-fit: cover; object-position: center 35%; opacity: .84; box-shadow: 0 4px 16px rgba(58,65,51,.12); }
+.care-footer { position: relative; display: flex; min-height: 120px; align-items: center; gap: clamp(20px, 5vw, 70px); overflow: hidden; margin-top: 34px; border-radius: 14px; padding: 22px 30px; background: #315d4c; color: #f5f3e8; }
+.care-footer-brand { display: flex; flex: 0 0 auto; align-items: center; gap: 12px; }
+.care-footer-brand img { width: 50px; height: 50px; padding: 7px; border-radius: 50%; background: #e7ecdc; }
+.care-footer-brand strong, .care-footer-brand span, .care-footer-copy strong, .care-footer-copy span { display: block; }
+.care-footer-brand strong { font-family: Georgia, serif; font-size: 21px; font-weight: 500; }
+.care-footer-brand span { margin-top: 3px; color: #d7dfd0; font-size: 10px; }
+.care-footer-copy { display: grid; max-width: 430px; gap: 5px; }
+.care-footer-copy strong { font-size: 12px; font-weight: 600; }
+.care-footer-copy span { color: #d7dfd0; font-size: 11px; line-height: 1.6; }
+.care-footer-leaves { position: absolute; right: 12px; bottom: -34px; color: rgba(224, 232, 214, .18); font-size: 125px; line-height: 1; transform: rotate(-25deg); }
 .toast-message { position: fixed; z-index: 10; right: 24px; bottom: 24px; max-width: min(390px, calc(100vw - 32px)); transform: translateY(12px); border-radius: 11px; padding: 13px 17px; background: #3e4e3b; box-shadow: var(--shadow); color: white; font-size: 12px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
 .toast-message.is-visible { transform: none; opacity: 1; }
 .mobile-nav { display: none; }
@@ -347,7 +409,23 @@ textarea::placeholder, input::placeholder { color: #a1a39a; }
   .screen { padding-top: 20px; }
   .welcome-row { margin-bottom: 15px; }
   .welcome-row h2 { max-width: 300px; font-size: 24px; }
-  .welcome-flower { font-size: 37px; }
+  .welcome-illustration { width: 82px; height: 70px; }
+  .wellbeing-banner { min-height: 240px; margin-bottom: 13px; border-radius: 13px; padding: 14px; background-position: 63% center; background-image: linear-gradient(90deg, rgba(240,243,235,.18), rgba(240,243,235,.08)), url("../images/wellbeing-practices.jpg"); }
+  .wellbeing-banner-copy { max-width: 100%; padding: 14px; }
+  .wellbeing-banner .eyebrow { font-size: 8px; letter-spacing: .8px; }
+  .wellbeing-banner h3 { font-size: 17px; }
+  .wellbeing-banner p { font-size: 10px; line-height: 1.55; }
+  .wellbeing-banner .button { padding: 6px 8px; font-size: 9px; }
+  .brand-mark img { width: 27px; height: 27px; }
+  .care-footer { min-height: 105px; gap: 15px; margin-top: 24px; padding: 17px; }
+  .care-footer-brand { gap: 8px; }
+  .care-footer-brand img { width: 38px; height: 38px; padding: 5px; }
+  .care-footer-brand strong { font-size: 17px; }
+  .care-footer-brand span { max-width: 105px; font-size: 9px; }
+  .care-footer-copy { max-width: 240px; }
+  .care-footer-copy strong { font-size: 10px; }
+  .care-footer-copy span { font-size: 9px; }
+  .care-footer-leaves { font-size: 90px; }
   .dashboard-grid, .evolution-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .mood-card { grid-row: auto; }
   .card { border-radius: 13px; padding: 16px; }
@@ -357,11 +435,26 @@ textarea::placeholder, input::placeholder { color: #a1a39a; }
   .mood-options { gap: 2px; }
   .mood-option > span { font-size: 26px; }
   .mood-option small { font-size: 9px; }
+  .mood-thermometer { grid-template-columns: minmax(0, 1fr) 27px minmax(0, 1.1fr); gap: 8px; padding: 11px; }
+  .thermometer-scale { font-size: 9px; }
+  .mood-meter-reading { gap: 7px; }
+  .mood-meter-face { width: 31px; height: 31px; flex-basis: 31px; font-size: 16px; }
+  .mood-meter-reading strong { font-size: 11px; }
+  .mood-meter-reading small { font-size: 9px; }
+  .mood-page-intro > img { width: 82px; height: 75px; }
   .shortcut-grid { gap: 6px; }
   .shortcut { min-height: 94px; padding: 8px; }
   .shortcut strong { font-size: 9px; }
   .practice-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .practice-card { min-height: 0; }
+  .practice-art { height: 105px; }
+  .illustrated-page-intro > img { width: 82px; height: 75px; }
+  .journal-page-intro > img { width: 70px; height: 70px; flex: 0 0 70px; }
+  .support-banner { min-height: 230px; margin-top: 14px; padding: 14px; background-position: 62% center; background-image: linear-gradient(90deg, rgba(255,254,250,.16), rgba(255,254,250,.06)), url("../images/professional-support.jpg"); }
+  .support-banner > div { max-width: 100%; padding: 14px; }
+  .support-banner .eyebrow { font-size: 8px; letter-spacing: .7px; }
+  .support-banner h3 { font-size: 16px; }
+  .support-banner p { font-size: 10px; line-height: 1.55; }
   .learning-card { min-height: 250px; }
   .goal-form { align-items: stretch; flex-direction: column; }
   .goal-form > div { min-width: 0; }
@@ -406,6 +499,12 @@ textarea::placeholder, input::placeholder { color: #a1a39a; }
   .card { padding: 14px; }
   .mood-options { grid-template-columns: repeat(5, minmax(42px, 1fr)); }
   .mood-option small { font-size: 8px; }
+  .mood-thermometer { grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr); gap: 6px; padding: 10px 8px; }
+  .thermometer-scale { font-size: 8px; }
+  .mood-meter-reading { gap: 5px; }
+  .mood-meter-face { width: 27px; height: 27px; flex-basis: 27px; font-size: 14px; }
+  .mood-meter-reading strong { font-size: 10px; }
+  .mood-meter-reading small { font-size: 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

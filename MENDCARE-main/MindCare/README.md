@@ -23,6 +23,17 @@ dotnet run --project MindCare/MindCare.csproj
 
 Na primeira execução, as migrações criam o arquivo local `mindcare.db`. Crie uma conta ou entre para salvar check-ins, anotações e metas. Os registros ficam associados à conta autenticada.
 
+## Publicar na Vercel
+
+A aplicação pode ser publicada pelo runtime de contêiner da Vercel (beta). O `vercel.json` da raiz encaminha as rotas para o contêiner Docker em `MENDCARE-main/MindCare/MindCare`.
+
+Configure estas variáveis no projeto Vercel, em Production e Preview:
+
+- `Database__Provider`: `Postgres`
+- `ConnectionStrings__DefaultConnection`: string de conexão do PostgreSQL gerenciado, configurada como segredo na Vercel. Use SSL e não a inclua no repositório.
+
+O contêiner cria as tabelas do PostgreSQL na inicialização inicial. O SQLite local continua usando as migrações existentes. Como o esquema PostgreSQL inicial é criado com `EnsureCreated`, futuras alterações no modelo exigem uma estratégia de migração PostgreSQL antes de serem publicadas.
+
 ## API
 
 As rotas de dados exigem autenticação. Para requisições `POST` e `PUT`, envie também o token antifalsificação recebido pela página no cabeçalho `RequestVerificationToken`.

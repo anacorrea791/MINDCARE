@@ -1,0 +1,16 @@
+{
+  "services": {
+    "mindcare": {
+      "root": "MENDCARE-main/MindCare/MindCare/",
+      "entrypoint": "Dockerfile"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "mindcare"
+      }
+    }
+  ]
+}

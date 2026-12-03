@@ -10,7 +10,7 @@
     @Html.AntiForgeryToken()
     <aside class="sidebar">
         <a class="brand" asp-controller="Home" asp-action="Index" aria-label="MindCare, início">
-            <span class="brand-mark" aria-hidden="true">♡</span>
+            <span class="brand-mark" aria-hidden="true"><img src="~/images/mindcare-brain.svg" alt="" /></span>
             <span class="brand-name">MindCare</span>
             <span class="brand-tagline">cuide de si, um dia de cada vez</span>
         </a>
@@ -33,7 +33,7 @@
 
     <main class="main-content">
         <header class="topbar">
-            <div class="mobile-brand"><span class="brand-mark">♡</span> MindCare</div>
+            <div class="mobile-brand"><span class="brand-mark"><img src="~/images/mindcare-brain.svg" alt="" /></span> MindCare</div>
             <div class="topbar-greeting">
                 <span class="eyebrow">SEU ESPAÇO DE CUIDADO</span>
                 <h1 id="page-title">Painel inicial</h1>
@@ -62,8 +62,17 @@
                     <h2>Olá, @(string.IsNullOrWhiteSpace(displayName) ? "que bom ter você aqui" : displayName) <span class="heart">♡</span></h2>
                     <p class="muted">Pequenos passos também são progresso.</p>
                 </div>
-                <div class="welcome-flower" aria-hidden="true">❀</div>
+                <img class="welcome-illustration" src="~/images/mindcare-garden.svg" alt="" aria-hidden="true" />
             </div>
+
+            <article class="wellbeing-banner" aria-label="Bem-estar e autocuidado">
+                <div class="wellbeing-banner-copy">
+                    <span class="eyebrow">CUIDADO EM CADA DETALHE</span>
+                    <h3>Bem-estar também se cultiva aos poucos.</h3>
+                    <p>Descanso, movimento, escrita e momentos de calma podem fazer parte do seu caminho — no seu ritmo.</p>
+                    <button class="button button-soft" type="button" data-screen-link="learn">Inspire-se nos conteúdos <span>→</span></button>
+                </div>
+            </article>
 
             <div class="dashboard-grid">
                 <article class="card mood-card">
@@ -73,11 +82,19 @@
                     </div>
                     <p class="muted">Escolha o que mais combina com o seu momento.</p>
                     <div class="mood-options" role="group" aria-label="Selecione seu humor">
-                        <button class="mood-option" type="button" data-mood="Muito bem" aria-pressed="false"><span>😊</span><small>Muito bem</small></button>
-                        <button class="mood-option" type="button" data-mood="Bem" aria-pressed="false"><span>🙂</span><small>Bem</small></button>
-                        <button class="mood-option" type="button" data-mood="Normal" aria-pressed="false"><span>😐</span><small>Normal</small></button>
-                        <button class="mood-option" type="button" data-mood="Um pouco desanimado" aria-pressed="false"><span>🙁</span><small>Um pouco<br />desanimado</small></button>
-                        <button class="mood-option" type="button" data-mood="Não estou em um bom dia" aria-pressed="false"><span>😞</span><small>Não estou<br />bem hoje</small></button>
+                        <button class="mood-option" type="button" data-mood="Muito bem" data-mood-tone="very-good" aria-pressed="false"><span>😊</span><small>Muito bem</small></button>
+                        <button class="mood-option" type="button" data-mood="Bem" data-mood-tone="good" aria-pressed="false"><span>🙂</span><small>Bem</small></button>
+                        <button class="mood-option" type="button" data-mood="Normal" data-mood-tone="neutral" aria-pressed="false"><span>😐</span><small>Normal</small></button>
+                        <button class="mood-option" type="button" data-mood="Um pouco desanimado" data-mood-tone="low" aria-pressed="false"><span>🙁</span><small>Um pouco<br />desanimado</small></button>
+                        <button class="mood-option" type="button" data-mood="Não estou em um bom dia" data-mood-tone="very-low" aria-pressed="false"><span>😞</span><small>Não estou<br />bem hoje</small></button>
+                    </div>
+                    <div class="mood-thermometer" data-mood-meter data-state="empty" data-value="0" role="meter" aria-label="Termômetro do humor" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-valuetext="Nenhum check-in registrado">
+                        <div class="thermometer-scale" aria-hidden="true"><span>Muito bem</span><span>Neutro</span><span>Preciso de cuidado</span></div>
+                        <div class="thermometer-visual" aria-hidden="true">
+                            <div class="thermometer-track"><span class="thermometer-indicator"></span></div>
+                            <span class="thermometer-bulb"></span>
+                        </div>
+                        <div class="mood-meter-reading"><span class="mood-meter-face" data-mood-meter-face aria-hidden="true">♡</span><span><strong data-mood-meter-label>Ainda sem check-in</strong><small data-mood-meter-note>Escolha como está se sentindo hoje.</small><small data-mood-meter-date></small></span></div>
                     </div>
                     <form id="quick-mood-form" class="quick-note">
                         <input type="hidden" name="mood" />
@@ -134,14 +151,25 @@
         </section>
 
         <section class="screen" id="screen-checkin" data-title="Check-in de humor">
-            <div class="page-intro"><p class="eyebrow">OUÇA O QUE VOCÊ SENTE</p><h2>Como você está se sentindo hoje?</h2><p class="muted">Não existe resposta certa. Este é um espaço seguro para você.</p></div>
+            <div class="page-intro mood-page-intro">
+                <div><p class="eyebrow">OUÇA O QUE VOCÊ SENTE</p><h2>Como você está se sentindo hoje?</h2><p class="muted">Não existe resposta certa. Este é um espaço seguro para você.</p></div>
+                <img src="~/images/mood-checkin.svg" alt="" aria-hidden="true" />
+            </div>
             <article class="card full-card">
                 <div class="mood-options mood-options-large" role="group" aria-label="Selecione seu humor">
-                    <button class="mood-option" type="button" data-mood="Muito bem" aria-pressed="false"><span>😊</span><small>Muito bem</small></button>
-                    <button class="mood-option" type="button" data-mood="Bem" aria-pressed="false"><span>🙂</span><small>Bem</small></button>
-                    <button class="mood-option" type="button" data-mood="Normal" aria-pressed="false"><span>😐</span><small>Normal</small></button>
-                    <button class="mood-option" type="button" data-mood="Um pouco desanimado" aria-pressed="false"><span>🙁</span><small>Um pouco desanimado</small></button>
-                    <button class="mood-option" type="button" data-mood="Não estou em um bom dia" aria-pressed="false"><span>😞</span><small>Não estou em um bom dia</small></button>
+                    <button class="mood-option" type="button" data-mood="Muito bem" data-mood-tone="very-good" aria-pressed="false"><span>😊</span><small>Muito bem</small></button>
+                    <button class="mood-option" type="button" data-mood="Bem" data-mood-tone="good" aria-pressed="false"><span>🙂</span><small>Bem</small></button>
+                    <button class="mood-option" type="button" data-mood="Normal" data-mood-tone="neutral" aria-pressed="false"><span>😐</span><small>Normal</small></button>
+                    <button class="mood-option" type="button" data-mood="Um pouco desanimado" data-mood-tone="low" aria-pressed="false"><span>🙁</span><small>Um pouco desanimado</small></button>
+                    <button class="mood-option" type="button" data-mood="Não estou em um bom dia" data-mood-tone="very-low" aria-pressed="false"><span>😞</span><small>Não estou em um bom dia</small></button>
+                </div>
+                <div class="mood-thermometer" data-mood-meter data-state="empty" data-value="0" role="meter" aria-label="Termômetro do humor" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-valuetext="Nenhum check-in registrado">
+                    <div class="thermometer-scale" aria-hidden="true"><span>Muito bem</span><span>Neutro</span><span>Preciso de cuidado</span></div>
+                    <div class="thermometer-visual" aria-hidden="true">
+                        <div class="thermometer-track"><span class="thermometer-indicator"></span></div>
+                        <span class="thermometer-bulb"></span>
+                    </div>
+                    <div class="mood-meter-reading"><span class="mood-meter-face" data-mood-meter-face aria-hidden="true">♡</span><span><strong data-mood-meter-label>Ainda sem check-in</strong><small data-mood-meter-note>Escolha como está se sentindo hoje.</small><small data-mood-meter-date></small></span></div>
                 </div>
                 <form id="mood-form" class="stack-form">
                     <input type="hidden" name="mood" />
@@ -153,7 +181,10 @@
         </section>
 
         <section class="screen" id="screen-journal" data-title="Diário pessoal">
-            <div class="page-intro"><p class="eyebrow">UM ESPAÇO SÓ SEU</p><h2>Diário pessoal</h2><p class="muted">Registre seus pensamentos, sentimentos e o que aconteceu hoje.</p></div>
+            <div class="page-intro illustrated-page-intro journal-page-intro">
+                <div><p class="eyebrow">UM ESPAÇO SÓ SEU</p><h2>Diário pessoal</h2><p class="muted">Registre seus pensamentos, sentimentos e o que aconteceu hoje.</p></div>
+                <img src="~/images/mindful-reflection.jpg" alt="Pessoa refletindo em um momento tranquilo." />
+            </div>
             <article class="card full-card">
                 <form id="journal-form" class="stack-form">
                     <label for="journal-entry">O que está passando pela sua cabeça?</label>
@@ -166,7 +197,10 @@
         </section>
 
         <section class="screen" id="screen-evolution" data-title="Minha evolução">
-            <div class="page-intro"><p class="eyebrow">CADA DIA CONTA</p><h2>Minha evolução</h2><p class="muted">Observe seus sentimentos com carinho, sem cobranças.</p></div>
+            <div class="page-intro illustrated-page-intro">
+                <div><p class="eyebrow">CADA DIA CONTA</p><h2>Minha evolução</h2><p class="muted">Observe seus sentimentos com carinho, sem cobranças.</p></div>
+                <img src="~/images/growing-together.svg" alt="" aria-hidden="true" />
+            </div>
             <div class="dashboard-grid evolution-grid">
                 <article class="card average-card">
                     <span class="eyebrow">HUMOR MÉDIO</span>
@@ -183,12 +217,15 @@
         </section>
 
         <section class="screen" id="screen-relax" data-title="Relaxamento">
-            <div class="page-intro"><p class="eyebrow">FAÇA UMA PAUSA</p><h2>Relaxamento</h2><p class="muted">Escolha uma prática leve para este momento. Você pode parar quando quiser.</p></div>
+            <div class="page-intro illustrated-page-intro">
+                <div><p class="eyebrow">FAÇA UMA PAUSA</p><h2>Relaxamento</h2><p class="muted">Escolha uma prática leve para este momento. Você pode parar quando quiser.</p></div>
+                <img src="~/images/relax-garden.svg" alt="" aria-hidden="true" />
+            </div>
             <div class="practice-grid">
-                <article class="card practice-card"><span class="practice-icon">〰</span><h3>Respiração tranquila</h3><p>Inspire pelo nariz contando até quatro. Solte o ar devagar. Repita algumas vezes, no seu ritmo.</p><span class="practice-time">3 minutos · respiração</span></article>
-                <article class="card practice-card"><span class="practice-icon">◉</span><h3>Pausa consciente</h3><p>Perceba seus pés no chão. Note três coisas que vê e dois sons ao seu redor. Volte ao presente com gentileza.</p><span class="practice-time">2 minutos · atenção plena</span></article>
-                <article class="card practice-card"><span class="practice-icon">❀</span><h3>Alongamento leve</h3><p>Solte os ombros e alongue o corpo suavemente, sem forçar. Respeite os limites do seu corpo.</p><span class="practice-time">5 minutos · movimento</span></article>
-                <article class="card practice-card"><span class="practice-icon">♫</span><h3>Um momento de calma</h3><p>Encontre um som ou uma música que traga tranquilidade. Sente-se confortavelmente e aproveite a pausa.</p><span class="practice-time">No seu tempo · som</span></article>
+                <article class="card practice-card"><img class="practice-art" src="~/images/breathing-pause.svg" alt="" aria-hidden="true" /><h3>Respiração tranquila</h3><p>Inspire pelo nariz contando até quatro. Solte o ar devagar. Repita algumas vezes, no seu ritmo.</p><span class="practice-time">3 minutos · respiração</span></article>
+                <article class="card practice-card"><img class="practice-art" src="~/images/mindful-moment.svg" alt="" aria-hidden="true" /><h3>Pausa consciente</h3><p>Perceba seus pés no chão. Note três coisas que vê e dois sons ao seu redor. Volte ao presente com gentileza.</p><span class="practice-time">2 minutos · atenção plena</span></article>
+                <article class="card practice-card"><img class="practice-art" src="~/images/gentle-stretch.svg" alt="" aria-hidden="true" /><h3>Alongamento leve</h3><p>Solte os ombros e alongue o corpo suavemente, sem forçar. Respeite os limites do seu corpo.</p><span class="practice-time">5 minutos · movimento</span></article>
+                <article class="card practice-card"><img class="practice-art" src="~/images/calm-music.svg" alt="" aria-hidden="true" /><h3>Um momento de calma</h3><p>Encontre um som ou uma música que traga tranquilidade. Sente-se confortavelmente e aproveite a pausa.</p><span class="practice-time">No seu tempo · som</span></article>
             </div>
         </section>
 
@@ -196,16 +233,26 @@
             <span id="conteudos-list"></span>
             <div class="page-intro"><p class="eyebrow">INFORMAÇÃO COM ACOLHIMENTO</p><h2>Conteúdos educativos</h2><p class="muted">Ideias simples para apoiar o seu bem-estar no dia a dia.</p></div>
             <div class="practice-grid learning-grid">
-                <article class="card learning-card"><span class="learning-art art-leaf">✿</span><span class="eyebrow">AUTOCUIDADO</span><h3>Pequenos cuidados no dia a dia</h3><p>Autocuidado também pode ser descansar, pedir ajuda ou fazer uma pausa. Escolha um gesto possível para hoje.</p><a class="text-link" asp-controller="Conteudos" asp-action="Detalhes" asp-route-slug="autocuidado">Leia mais <span>→</span></a></article>
-                <article class="card learning-card"><span class="learning-art art-moon">☾</span><span class="eyebrow">QUALIDADE DO SONO</span><h3>Preparando-se para descansar</h3><p>Uma rotina calma e horários regulares podem ajudar seu corpo a reconhecer a hora de desacelerar.</p><a class="text-link" asp-controller="Conteudos" asp-action="Detalhes" asp-route-slug="sono">Leia mais <span>→</span></a></article>
-                <article class="card learning-card"><span class="learning-art art-heart">♡</span><span class="eyebrow">SAÚDE MENTAL</span><h3>Entenda seus sentimentos</h3><p>Dar nome ao que você sente pode ser um primeiro passo para compreender suas necessidades.</p><a class="text-link" asp-controller="Conteudos" asp-action="Detalhes" asp-route-slug="sentimentos">Leia mais <span>→</span></a></article>
-                <article class="card learning-card"><span class="learning-art art-stones">◌</span><span class="eyebrow">EQUILÍBRIO</span><h3>Um passo de cada vez</h3><p>Você não precisa resolver tudo agora. Experimente dividir uma tarefa em passos pequenos e alcançáveis.</p><a class="text-link" asp-controller="Conteudos" asp-action="Detalhes" asp-route-slug="equilibrio">Leia mais <span>→</span></a></article>
+                <article class="card learning-card"><img class="learning-art art-leaf" src="~/images/self-care.svg" alt="" aria-hidden="true" /><span class="eyebrow">AUTOCUIDADO</span><h3>Pequenos cuidados no dia a dia</h3><p>Autocuidado também pode ser descansar, pedir ajuda ou fazer uma pausa. Escolha um gesto possível para hoje.</p><a class="text-link" asp-controller="Conteudos" asp-action="Detalhes" asp-route-slug="autocuidado">Leia mais <span>→</span></a></article>
+                <article class="card learning-card"><img class="learning-art art-moon" src="~/images/restful-sleep.svg" alt="" aria-hidden="true" /><span class="eyebrow">QUALIDADE DO SONO</span><h3>Preparando-se para descansar</h3><p>Uma rotina calma e horários regulares podem ajudar seu corpo a reconhecer a hora de desacelerar.</p><a class="text-link" asp-controller="Conteudos" asp-action="Detalhes" asp-route-slug="sono">Leia mais <span>→</span></a></article>
+                <article class="card learning-card"><img class="learning-art art-heart" src="~/images/mental-health-brain.jpg" alt="Arte sobre saúde mental com ilustração de um cérebro." /><span class="eyebrow">SAÚDE MENTAL</span><h3>Entenda seus sentimentos</h3><p>Dar nome ao que você sente pode ser um primeiro passo para compreender suas necessidades.</p><a class="text-link" asp-controller="Conteudos" asp-action="Detalhes" asp-route-slug="sentimentos">Leia mais <span>→</span></a></article>
+                <article class="card learning-card"><img class="learning-art art-stones" src="~/images/steady-steps.svg" alt="" aria-hidden="true" /><span class="eyebrow">EQUILÍBRIO</span><h3>Um passo de cada vez</h3><p>Você não precisa resolver tudo agora. Experimente dividir uma tarefa em passos pequenos e alcançáveis.</p><a class="text-link" asp-controller="Conteudos" asp-action="Detalhes" asp-route-slug="equilibrio">Leia mais <span>→</span></a></article>
             </div>
+            <article class="support-banner">
+                <div>
+                    <span class="eyebrow">VOCÊ NÃO PRECISA PASSAR POR TUDO SÓ</span>
+                    <h3>Buscar apoio também é autocuidado.</h3>
+                    <p>Conversar com alguém de confiança ou com um profissional pode ajudar. Respeite seu tempo para dar esse passo.</p>
+                </div>
+            </article>
             <p class="disclaimer">Este conteúdo é informativo e não substitui orientação de um profissional de saúde.</p>
         </section>
 
         <section class="screen" id="screen-goals" data-title="Metas e conquistas">
-            <div class="page-intro"><p class="eyebrow">PASSOS PEQUENOS, CONQUISTAS REAIS</p><h2>Metas e conquistas</h2><p class="muted">Defina objetivos gentis e possíveis para você.</p></div>
+            <div class="page-intro illustrated-page-intro">
+                <div><p class="eyebrow">PASSOS PEQUENOS, CONQUISTAS REAIS</p><h2>Metas e conquistas</h2><p class="muted">Defina objetivos gentis e possíveis para você.</p></div>
+                <img src="~/images/growing-together.svg" alt="" aria-hidden="true" />
+            </div>
             <article class="card full-card">
                 <div class="card-heading"><div><span class="eyebrow">SEU PRÓXIMO PASSO</span><h3>Uma nova meta</h3></div><span class="card-icon">✿</span></div>
                 <form id="goal-form" class="goal-form">
@@ -236,6 +283,17 @@
             <div class="profile-note"><span>🔐</span><p>Suas anotações e check-ins são pessoais. Evite compartilhar informações que identifiquem você ou outras pessoas.</p></div>
         </section>
 
+        <footer class="care-footer">
+            <div class="care-footer-brand">
+                <img src="~/images/mindcare-brain.svg" alt="" aria-hidden="true" />
+                <div><strong>MindCare</strong><span>Um cuidado de cada vez.</span></div>
+            </div>
+            <div class="care-footer-copy">
+                <strong>Um espaço gentil para você</strong>
+                <span>Seus sentimentos importam. Respeite seu tempo e celebre cada pequeno passo.</span>
+            </div>
+            <span class="care-footer-leaves" aria-hidden="true">❧</span>
+        </footer>
         <div class="toast-message" id="toast-message" role="status" aria-live="polite"></div>
     </main>
 

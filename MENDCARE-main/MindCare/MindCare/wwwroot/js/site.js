@@ -86,21 +86,38 @@
         year: "numeric"
     });
 
-    const moodScore = (mood) => ({
-        "Muito bem": 5,
-        "Bem": 4,
-        "Normal": 3,
-        "Um pouco desanimado": 2,
-        "Não estou em um bom dia": 1
-    }[mood] || 1);
+    const moodDetails = {
+        "Muito bem": { score: 5, face: "😊", color: "#e5a078", description: "Uma sensação positiva e acolhedora." },
+        "Bem": { score: 4, face: "🙂", color: "#dfbf70", description: "Você se sente bem neste momento." },
+        "Normal": { score: 3, face: "😐", color: "#a6b27d", description: "Um momento estável, do seu jeito." },
+        "Um pouco desanimado": { score: 2, face: "🙁", color: "#84b5af", description: "Tudo bem reconhecer um dia mais difícil." },
+        "Não estou em um bom dia": { score: 1, face: "😞", color: "#8199b7", description: "Você merece cuidado, sem pressa." }
+    };
 
-    const moodFace = (mood) => ({
-        "Muito bem": "😊",
-        "Bem": "🙂",
-        "Normal": "😐",
-        "Um pouco desanimado": "🙁",
-        "Não estou em um bom dia": "😞"
-    }[mood] || "☻");
+    const moodScore = (mood) => moodDetails[mood]?.score ?? 1;
+    const moodFace = (mood) => moodDetails[mood]?.face ?? "☻";
+
+    const updateMoodThermometers = (mood, { saved = false, date = null } = {}) => {
+        const details = moodDetails[mood];
+        const score = details?.score ?? 0;
+        const state = saved ? "saved" : details ? "preview" : "empty";
+
+        document.querySelectorAll("[data-mood-meter]").forEach((meter) => {
+            meter.dataset.state = state;
+            meter.dataset.value = String(score);
+            meter.style.setProperty("--mood-level", String(score || 3));
+            meter.style.setProperty("--mood-color", details?.color ?? "#a9b69f");
+            meter.setAttribute("aria-valuenow", String(score));
+            meter.setAttribute("aria-valuetext", details ? `${mood}${saved ? ", último check-in salvo" : ", prévia"}: ${details.description}` : "Nenhum check-in registrado");
+            meter.querySelector("[data-mood-meter-face]").textContent = details?.face ?? "♡";
+            meter.querySelector("[data-mood-meter-label]").textContent = mood || "Ainda sem check-in";
+            meter.querySelector("[data-mood-meter-note]").textContent = details?.description
+                ?? "Escolha como está se sentindo hoje.";
+            meter.querySelector("[data-mood-meter-date]").textContent = saved && date
+                ? `Último registro: ${formatDate(date)}`
+                : saved ? "Último check-in salvo." : details ? "Prévia — salve para registrar este sentimento." : "";
+        });
+    };
 
     const renderChart = (items, targetId) => {
         const chart = document.getElementById(targetId);
@@ -121,6 +138,7 @@
             const bar = document.createElement("div");
             bar.className = "chart-bar";
             bar.style.height = `${Math.max(10, moodScore(item.mood) * 20)}%`;
+            bar.style.background = moodDetails[item.mood]?.color ?? "linear-gradient(180deg, #a5b395, #74886d)";
             bar.title = `${item.mood} · ${formatDate(item.date)}`;
             bar.setAttribute("aria-label", bar.title);
             const label = document.createElement("span");
@@ -131,8 +149,12 @@
         });
     };
 
-    const renderDashboard = (data) => {
+    const renderDashboard = (data, moods) => {
         const average = data.averageMood;
+        const latestMood = moods[0];
+        updateMoodThermometers(latestMood?.mood ?? "", latestMood
+            ? { saved: true, date: latestMood.date }
+            : {});
         document.querySelector("#average-mood").textContent = average == null ? "—" : average.toFixed(1).replace(".", ",");
         document.querySelector("#evolution-average").textContent = average == null ? "—" : average.toFixed(1).replace(".", ",");
         document.querySelector("#mood-summary").textContent = average == null
@@ -261,7 +283,7 @@
             api("/api/journal"),
             api("/api/moods")
         ]);
-        renderDashboard(dashboard);
+        renderDashboard(dashboard, moods);
         renderJournal(journal);
         renderMoodHistory(moods);
     };
@@ -304,6 +326,7 @@
             document.querySelectorAll('input[name="mood"]').forEach((input) => {
                 input.value = selectedMood;
             });
+            updateMoodThermometers(selectedMood);
         });
     });
 
